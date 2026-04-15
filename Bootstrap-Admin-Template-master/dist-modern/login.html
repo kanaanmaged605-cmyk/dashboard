@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Dashboard</title>
+    <link rel="stylesheet" href="./assets/main-BQhM7myw.css">
+    <link rel="icon" href="./assets/icons/logo.jpg" type="image/jpeg">
+    <meta name="color-scheme" content="light dark">
+</head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">
+    <div class="card shadow-lg p-4" style="max-width: 400px; width: 100%;">
+        <div class="text-center mb-4">
+            <a class="navbar-brand d-flex align-items-center justify-content-center" href="./index.html">
+                <img src="./assets/icons/logo.jpg" alt="Logo" height="40" class="d-inline-block align-text-top me-2" style="border-radius: 50%;">
+                <h1 class="h4 mb-0 fw-bold text-primary">Dashboard</h1>
+            </a>
+        </div>
+        <h2 class="h5 mb-3 text-center">تسجيل الدخول</h2>
+        <form>
+            <div class="mb-3">
+                <label for="email" class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="password" placeholder="••••••••" required>
+            </div>
+            <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="remember">
+                <label class="form-check-label" for="remember">تذكرني</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">دخول</button>
+        </form>
+        <div class="mt-3 text-center">
+            <a href="#" class="text-decoration-none" id="show-register">إنشاء حساب جديد</a>
+        </div>
+        <!-- نموذج إنشاء حساب جديد -->
+        <div class="mt-4" id="register-section" style="display:none;">
+            <h2 class="h5 mb-3 text-center">إنشاء حساب جديد</h2>
+            <form id="register-form">
+                <div class="mb-3">
+                    <label for="reg-email" class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="reg-email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="reg-password" class="form-label">كلمة المرور المؤقتة</label>
+                    <input type="text" class="form-control" id="reg-password" readonly>
+                </div>
+                <button type="submit" class="btn btn-success w-100">تسجيل</button>
+            </form>
+        </div>
+        </div>
+    </div>
+    <script src="./scripts/main.js" type="module"></script>
+</body>
+<script>
+// إظهار نموذج التسجيل
+document.getElementById('show-register').onclick = function(e) {
+    e.preventDefault();
+    document.getElementById('register-section').style.display = 'block';
+    // توليد كلمة سر مؤقتة
+    const tempPass = Math.random().toString(36).slice(-8);
+    document.getElementById('reg-password').value = tempPass;
+};
+
+// عند تسجيل الحساب الجديد
+document.getElementById('register-form').onsubmit = function(e) {
+    e.preventDefault();
+    // محاكاة نجاح التسجيل
+    window.location.href = './index.html';
+};
+
+// عند تسجيل الدخول (محاكاة)
+document.querySelector('form').onsubmit = function(e) {
+    e.preventDefault();
+    // تحقق من البريد وكلمة المرور المؤقتة (محاكاة)
+    window.location.href = './index.html';
+};
+</script>
+</body>
+</html>
